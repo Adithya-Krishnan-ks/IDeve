@@ -1,4 +1,4 @@
-# IDeve — AI-Powered Fake ID Card Detection System
+# IDeve 
 
 **IDeve** is a modular campus identity-card screening application built with **Streamlit, OpenCV, EasyOCR, Pillow, NumPy, and Supabase PostgreSQL**. It enables campus security staff, examination invigilators, and event organisers to screen uploaded ID card images using local OCR extraction, Supabase institutional registry verification, practical image-quality and layout checks, and a transparent three-way rule-based decision engine.
 
