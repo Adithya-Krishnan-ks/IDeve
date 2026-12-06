@@ -1,8 +1,27 @@
-# IDeve 
+# IDeve
 
 **IDeve** is a modular campus identity-card screening application built with **Streamlit, OpenCV, EasyOCR, Pillow, NumPy, and Supabase PostgreSQL**. It enables campus security staff, examination invigilators, and event organisers to screen uploaded ID card images using local OCR extraction, Supabase institutional registry verification, practical image-quality and layout checks, and a transparent three-way rule-based decision engine.
 
 > **Important Notice:** IDeve is a prototype screening tool. Human verification is required before making adverse identity or access decisions.
+
+---
+
+## Live System Screenshots
+
+### 1. ID Upload, Document Preview, 5-Step Pipeline & Provisional Classification
+![Upload, Document Preview, and GENUINE Classification](docs/screenshots/01_upload_and_classification.png)
+
+### 2. Decision Evidence & Local EasyOCR Extracted Fields (with Confidence Scores)
+![Decision Evidence and Extracted ID Fields](docs/screenshots/02_extracted_fields.png)
+
+### 3. Live Supabase PostgreSQL Institutional Database Verification
+![Supabase PostgreSQL Verification Result](docs/screenshots/03_supabase_verification.png)
+
+### 4. OpenCV Image-Quality, Geometry & Reference Template Checks
+![Image Quality and Template Checks](docs/screenshots/04_visual_analysis.png)
+
+### 5. Card Boundary Detection Overlay, Preprocessed OCR Copy & Pipeline Step Timings
+![Preprocessing Overlay and Pipeline Timings](docs/screenshots/05_preprocessing_and_trace.png)
 
 ---
 
@@ -40,6 +59,8 @@ IDeve/
 ├── requirements.txt                    # Python dependencies (including supabase & python-dotenv)
 ├── .env.example                        # Template for backend Supabase environment variables
 ├── README.md                           # Documentation & Supabase setup guide
+├── docs/
+│   └── screenshots/                    # Live application screenshots embedded in README
 ├── supabase/
 │   ├── schema.sql                      # PostgreSQL tables (students, issued_ids, verification_logs) + RLS
 │   └── seed.sql                        # Synthetic demo seed SQL
@@ -83,10 +104,10 @@ IDeve/
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-*(If PowerShell blocks script activation, run `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` directly.)*
+*(If PowerShell blocks script activation or Windows Smart App Control blocks `pip.exe`, run `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` directly.)*
 
 ### 2. Provision the Supabase PostgreSQL Schema & RLS Policies
 
@@ -117,7 +138,7 @@ Either run [`supabase/seed.sql`](supabase/seed.sql) in the Supabase SQL Editor, 
 python scripts/seed_supabase.py
 ```
 
-### 5. Pre-warm EasyOCR Weights (optional — already pre-downloaded in `.models/easyocr`)
+### 5. Pre-warm EasyOCR Weights (optional — downloaded automatically on first run)
 
 ```powershell
 python scripts/warmup_ocr.py
@@ -126,7 +147,7 @@ python scripts/warmup_ocr.py
 ### 6. Launch the IDeve Web Application
 
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 *(Or without venv activation: `.\.venv\Scripts\python.exe -m streamlit run app.py`)*
@@ -134,7 +155,7 @@ streamlit run app.py
 ### 7. Run Automated Tests
 
 ```powershell
-pytest -v
+python -m pytest -v
 ```
 
 - Core validation, preprocessing, OCR extraction, visual/template checks, pure registry comparison logic, and decision-engine tests always execute offline.
