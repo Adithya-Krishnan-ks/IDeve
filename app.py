@@ -796,7 +796,7 @@ with st.sidebar:
     st.markdown("### 🛡️ IDeve Control Panel")
     nav_page = st.radio(
         "Navigation",
-        options=["ID Screening", "Authorised Registry (Supabase)", "Policy & Research Notes"],
+        options=["ID Screening", "Authorised Registry (Supabase)"],
         label_visibility="collapsed",
     )
 
@@ -1193,72 +1193,3 @@ elif nav_page == "Authorised Registry (Supabase)":
             except (SupabaseConfigError, SupabaseDatabaseError) as exc:
                 st.error(f"Could not load verification logs: {exc}")
 
-else:
-    st.subheader("Decision Policy, Architecture & Research Basis")
-
-    col_p1, col_p2 = st.columns(2)
-    with col_p1:
-        st.markdown("#### Three-Way Classification Policy")
-        st.markdown(
-            """
-            IDeve uses a deterministic, priority-ordered rule engine:
-
-            - **GENUINE (Provisional Pass):** Authoritative active registry match for the unique ID,
-              required extracted fields agree above OCR confidence thresholds, image quality is adequate,
-              and no critical contradiction or unresolved warning is present.
-            - **SUSPICIOUS (Manual Review Required):** ID number absent from the demo registry, record
-              expired or inactive, OCR confidence insufficient, poor image quality (blur, glare, low
-              resolution, heavy skew), registry unavailable, or non-conclusive visual/template warnings.
-            - **FAKE (Authoritative Contradiction):** Strong, corroborated evidence of invalidity —
-              specifically a high-confidence match to an explicitly **revoked** record, or a
-              high-confidence **ID-to-person contradiction** where the unique ID belongs to a different
-              registered person.
-
-            **Safety Guardrails:** IDeve *never* classifies a card as FAKE solely because it is absent
-            from the demo database, expired, blurred/cropped, unreadable by OCR, or flagged by a single
-            visual/template heuristic.
-            """
-        )
-
-    with col_p2:
-        st.markdown("#### Privacy & Security Architecture")
-        st.markdown(
-            """
-            - **Local Image & OCR Processing:** All OpenCV preprocessing, visual checks, and EasyOCR
-              text extraction execute strictly on the local machine; uploaded ID card images are never
-              transmitted to external services.
-            - **Supabase PostgreSQL with Row Level Security (RLS):** Authoritative records (`students`,
-              `issued_ids`) and privacy-safe audit entries (`verification_logs`) are stored in Supabase
-              PostgreSQL with RLS enabled and anonymous (`anon`) access revoked.
-            - **Backend-Only Credentials:** `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are loaded
-              exclusively from server-side `.env` variables and never hardcoded or sent to the browser.
-            - **No Default Image Persistence or PII Logging:** Uploaded image bytes remain in memory
-              only; `verification_logs` records SHA-256 hashes of queried IDs rather than raw OCR text
-              or cardholder names.
-            - **Strict Input Validation:** Uploads are checked for file extension, byte limit (10 MB),
-              actual image decode integrity (Pillow `verify`), RGB channels, and minimum dimensions.
-            """
-        )
-
-    st.markdown("---")
-    st.markdown("#### Research Background & Future Enhancement Roadmap (FakeIDet2)")
-    st.markdown(
-        """
-        This prototype is informed by **FakeIDet2** (*Muñoz-Haro et al., "Privacy-Aware Detection of
-        Fake Identity Documents: Methodology, Benchmark, and Improved Detection Methods,"
-        arXiv:2508.11716v1, August 2025*), which investigates presentation-attack detection (print,
-        screen, and composite attacks) using:
-
-        1. Privacy-aware patch extraction (`64×64` and `128×128` patches with anonymisation options),
-        2. **DINOv2** patch-level visual embeddings,
-        3. **AdaFace**-style representation learning with adaptive class weights, and
-        4. **Multi-head self-attention (MHSA)** pooling to fuse patch embeddings into a document-level score.
-
-        **Scope Boundary for this Prototype:** IDeve intentionally does **not** reproduce FakeIDet2's
-        training pipeline, does **not** claim an untrained DINOv2 model can detect forged campus IDs,
-        and does **not** extrapolate dataset-specific research benchmarks to campus cards. Instead, this
-        MVP delivers a reliable, explainable OCR + institutional registry + visual quality foundation
-        whose modular architecture (`ideve/`) allows a locally trained, identity-disjoint validated PAD
-        module to be integrated cleanly in a future release.
-        """
-    )
