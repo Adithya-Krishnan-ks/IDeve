@@ -1,0 +1,11 @@
+student_id,full_name,department,institution,valid_until,status,record_type
+STU-001,Aarav Menon,Information Technology,Crestview Institute of Technology,2027-08-31,active,student
+STU-002,Diya Kapoor,Computer Science,Crestview Institute of Technology,2027-08-31,active,student
+STU-003,Karthik Subramanian,Data Science,Crestview Institute of Technology,2027-08-31,active,student
+STU-004,Neha Deshmukh,Electrical Engineering,Crestview Institute of Technology,2027-08-31,revoked,student
+STU-005,Siddharth Rao,Mechanical Engineering,Crestview Institute of Technology,2025-06-30,expired,student
+00412,Rohan Kulkarni,Mechanical Engineering,Crestview Institute of Technology,2027-06-30,active,student
+IDV-2026-001,Aarav Sharma,Computer Science,Crestview Institute of Technology,2027-06-30,active,student
+IDV-2026-002,Priya Nair,Electronics Engineering,Crestview Institute of Technology,2027-06-30,active,student
+STF-2026-101,Dr. Ananya Menon,Information Technology,Crestview Institute of Technology,2028-12-31,active,staff
+STF-2025-102,Rajesh Verma,Campus Security,Crestview Institute of Technology,2026-01-15,inactive,staff

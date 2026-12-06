@@ -1,0 +1,38 @@
+{
+  "template_id": "crestview_campus_id_v1",
+  "template_name": "Crestview Institute of Technology – Standard Horizontal Campus ID (v1)",
+  "institution": "Crestview Institute of Technology",
+  "expected_aspect_ratio": 1.586,
+  "aspect_ratio_tolerance": 0.22,
+  "header_region": {
+    "x_min": 0.0,
+    "y_min": 0.0,
+    "x_max": 1.0,
+    "y_max": 0.24,
+    "expected_rgb": [22, 48, 86],
+    "color_distance_tolerance": 85.0
+  },
+  "portrait_region": {
+    "x_min": 0.04,
+    "y_min": 0.28,
+    "x_max": 0.32,
+    "y_max": 0.84,
+    "min_edge_density": 0.015,
+    "min_color_std": 12.0
+  },
+  "text_region": {
+    "x_min": 0.34,
+    "y_min": 0.26,
+    "x_max": 0.96,
+    "y_max": 0.88,
+    "min_contrast_std": 18.0
+  },
+  "logo_region": {
+    "x_min": 0.03,
+    "y_min": 0.03,
+    "x_max": 0.16,
+    "y_max": 0.21,
+    "min_color_std": 15.0
+  },
+  "institution_approved_strict_fake_rule": false
+}
